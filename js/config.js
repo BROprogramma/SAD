@@ -37,7 +37,7 @@ let respecConfig = {
   previousVersion: " ",
   //-- Voor dit blok geldt: alleen als er eerdere versies zijn en altijd beiden aan/uit! 
   previousPublishDate: "2026-11-05",
-  previousMaturity: "cv",
+  previousMaturity: "vv",
   //-- de namen van de Editor(s) / Redacteur(en)---------------------------------------
   //-- vul in: per Editor: name:, company:, companyURL: -------------------------------
   editors:
