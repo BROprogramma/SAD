@@ -1,30 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    Copyright TNO Geologische Dienst Nederland
+
+    Alle rechten voorbehouden.
+    Niets uit deze software mag worden vermenigvuldigd en/of openbaar gemaakt door middel van druk, fotokopie,
+    microfilm of op welke andere wijze dan ook, zonder voorafgaande toestemming van TNO.
+
+    Indien deze software in opdracht werd uitgebracht, wordt voor de rechten en verplichtingen van opdrachtgever
+    en opdrachtnemer verwezen naar de Algemene Voorwaarden voor opdrachten aan TNO, dan wel de betreffende
+    terzake tussen de partijen gesloten overeenkomst.
+
+-->
 <wsdl:definitions name="issad"
                   xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
                   xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
                   xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata"
                   xmlns:brocom="http://www.broservices.nl/xsd/brocommon/3"
-                  xmlns:sadcom="http://www.broservices.nl/xsd/sadcommon/1"
                   xmlns:xsd="http://www.w3.org/2001/XMLSchema"
-                  xmlns:msg="http://www.broservices.nl/xsd/issad/1"
-                  xmlns:tns="http://www.broservices.nl/wsdl/issad/1"
-                  targetNamespace="http://www.broservices.nl/wsdl/issad/1">
+                  xmlns:msg="http://www.broservices.nl/xsd/issad-internal/1"
+                  xmlns:tns="http://www.broservices.nl/wsdl/issad-internal/1"
+                  targetNamespace="http://www.broservices.nl/wsdl/issad-internal/1">
 
     <wsdl:documentation>
-        This WSDL defines the webservice for the sad intake webservice (SiteAssessmentData)
+        This WSDL defines the webservice for the sad intake webservice (Site Assessment Data)
         in the context of the base registry subsurface (Basisregistratie Ondergrond).
-        This is version 1.1.0
-        Changes compared to Version:1.0.0:
-        -
+        This is version 1.2.0
     </wsdl:documentation>
 
     <wsdl:types>
-        <xsd:schema xmlns:tns="http://www.broservices.nl/wsdl/issad/1" targetNamespace="http://www.broservices.nl/wsdl/issad/1">
+        <xsd:schema xmlns:tns="http://www.broservices.nl/wsdl/issad-internal/1" targetNamespace="http://www.broservices.nl/wsdl/issad-internal/1">
+            <xsd:import namespace="http://www.broservices.nl/xsd/issad-internal/1" schemaLocation="./issad-internal-messages.xsd"/>
+            <xsd:import namespace="http://www.broservices.nl/xsd/brocommon/3" schemaLocation="./brocommon.xsd"/>
             <!--
-            <xsd:import namespace="http://www.broservices.nl/xsd/issad/1" schemaLocation="https://schema.broservices.nl/xsd/issad/0.9/issad-messages.xsd"/>
-    -       -->
-            <xsd:import namespace="http://www.broservices.nl/xsd/issad/1" schemaLocation="./issad-messages.xsd"/>
-            <!--
+            <xsd:import namespace="http://www.broservices.nl/xsd/issad-internal/1" schemaLocation="https://schema.broservices.nl/xsd/issad-internal/1/issad-internal-messages.xsd"/>
             <xsd:import namespace="http://www.broservices.nl/xsd/brocommon/3" schemaLocation="https://schema.broservices.nl/xsd/brocommon/3/brocommon.xsd"/>
             -->
         </xsd:schema>
@@ -46,20 +55,16 @@
         <wsdl:part element="msg:parseFault" name="parseFault"/>
     </wsdl:message>
 
-    <wsdl:message name="DeliveryResponsiblePartyHeader">
-        <wsdl:part name="deliveryResponsibleParty" element="sadcom:Organization" />
-    </wsdl:message>
-
     <wsdl:portType name="issad">
         <wsdl:operation name="register">
-            <wsdl:input message="tns:registrationRequest" wsam:Action="http://www.broservices.nl/wsdl/issad/1.0/registrationRequest"/>
-            <wsdl:output message="tns:intakeResponse" wsam:Action="http://www.broservices.nl/wsdl/issad/1.0/intakeResponse"/>
+            <wsdl:input message="tns:registrationRequest" wsam:Action="http://www.broservices.nl/wsdl/issad/1/registrationRequest"/>
+            <wsdl:output message="tns:intakeResponse" wsam:Action="http://www.broservices.nl/wsdl/issad/1/intakeResponse"/>
             <wsdl:fault message="tns:parseSoapFault" name="parseFault" wsam:Action="http://www.broservices.nl/wus/issad/parseSoapFault"/>
         </wsdl:operation>
         <wsdl:operation name="correct">
-            <wsdl:input message="tns:correctionRequest" wsam:Action="http://www.broservices.nl/wsdl/issad/1.0/correctionRequest"/>
-            <wsdl:output message="tns:intakeResponse" wsam:Action="http://www.broservices.nl/wsdl/issad/1.0/intakeResponse"/>
-            <wsdl:fault message="tns:parseSoapFault" name="parseFault" wsam:Action="http://www.broservices.nl/wus/issad/parseSoapFault"/>
+            <wsdl:input message="tns:correctionRequest" wsam:Action="http://www.broservices.nl/wsdl/issad/1/correctionRequest" />
+            <wsdl:output message="tns:intakeResponse" wsam:Action="http://www.broservices.nl/wsdl/issad/1/intakeResponse" />
+            <wsdl:fault message="tns:parseSoapFault" name="parseFault" wsam:Action="http://www.broservices.nl/wsdl/issad/1.0/parseSoapFault" />
         </wsdl:operation>
     </wsdl:portType>
 
@@ -69,7 +74,6 @@
             <soap:operation soapAction="" style="document"/>
             <wsdl:input>
                 <soap:body use="literal"/>
-                <soap:header use="literal" part="deliveryResponsibleParty" message="tns:DeliveryResponsiblePartyHeader"/>
             </wsdl:input>
             <wsdl:output>
                 <soap:body use="literal"/>
@@ -82,7 +86,6 @@
             <soap:operation soapAction="" style="document"/>
             <wsdl:input>
                 <soap:body use="literal"/>
-                <soap:header use="literal" part="deliveryResponsibleParty" message="tns:DeliveryResponsiblePartyHeader"/>
             </wsdl:input>
             <wsdl:output>
                 <soap:body use="literal"/>
