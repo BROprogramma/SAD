@@ -55,9 +55,9 @@ Deze entiteit bevat informatie over eventueel tijdens het onderzoek aangetroffen
 Deze entiteiten bevatten de gegevens van de grondmonstername en de grondmonsters die worden genomen tijdens het plaatsen van het meetpunt. Grondmonsters kunnen binnen een milieuhygiënisch bodemonderzoek worden samengesteld tot een mengmonster. De (meng)monsters worden vervolgens ter analyse aangeboden aan het laboratorium. Deze entiteiten zijn nodig om een goede koppeling te maken met de resultaten van de uitgevoerde analyses.
 
 ### Filter
-Deze entiteit bevat de gegevens die de filters identificeren, inclusief de belangrijkste administratieve gegevens en de informatie over de ligging van de filters die zijn geplaatst in het kader van het onderzoek. De diepte van een peilfilter wordt bij voorkeur gerefereerd aan de bovenkant van de peilbuis. Deze kan zich boven of onder het maaiveld bevinden. Deze situatie is opgenomen in figuur 6 (met situatie bovenkant peilbuis boven het maaiveld). De hoogte van de bovenkant peilbuis ten opzichte van het maaiveld wordt vastgelegd in het gegeven ‘maaiveldpositie’. Deze kan positief (boven maaiveld) of negatief zijn (onder maaiveld).
+Deze entiteit bevat de gegevens die de filters identificeren, inclusief de belangrijkste administratieve gegevens en de informatie over de ligging van de filters die zijn geplaatst in het kader van het onderzoek. De diepte van een peilfilter wordt bij voorkeur gerefereerd aan de bovenkant van de peilbuis. Deze kan zich boven of onder het maaiveld bevinden. Deze situatie is opgenomen in [](#fig-filter-bovenkant-peilbuis) (met situatie bovenkant peilbuis boven het maaiveld). De hoogte van de bovenkant peilbuis ten opzichte van het maaiveld wordt vastgelegd in het gegeven ‘maaiveldpositie’. Deze kan positief (boven maaiveld) of negatief zijn (onder maaiveld).
 
-<figure>
+<figure id="fig-filter-bovenkant-peilbuis">
 	<img src="./media/BRO_Cat_Fig_FilterBOBPB.png" alt="Filter" width="350"/>
 	<figcaption>
 		Referentie bovenkant van de peilbuis.
