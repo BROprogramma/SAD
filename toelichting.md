@@ -64,9 +64,9 @@ Deze entiteit bevat de gegevens die de filters identificeren, inclusief de belan
 	</figcaption>
 </figure>  
 
-In sommige gevallen (met name oude data) kan het zijn dat de filterdiepte (net als de bodemlagen) is gerefereerd aan het maaiveld. Deze situatie is opgenomen in figuur 7. Omdat de bovenkant peilbuis als gegeven ontbreekt, ontbreekt ook de ‘maaiveldpositie’. 
+In sommige gevallen (met name oude data) kan het zijn dat de filterdiepte (net als de bodemlagen) is gerefereerd aan het maaiveld. Deze situatie is opgenomen in [](#fig-filter-maaiveld). Omdat de bovenkant peilbuis als gegeven ontbreekt, ontbreekt ook de ‘maaiveldpositie’. 
 
-<figure>
+<figure id="fig-filter-maaiveld">
 	<img src="./media/BRO_Cat_Fig_FilterMV.png" alt="Filter" width="350"/>
 	<figcaption>
 		Referentie maaiveld.
