@@ -14,8 +14,8 @@
         This WSDL defines the webservice for the sad intake webservice (SiteAssessmentData)
         in the context of the base registry subsurface (Basisregistratie Ondergrond).
         This is version 1.2.0
-        Changes compared to Version:1.0.0:
-        -
+        Changes compared to Version:1.1.0:
+        - namespaces bijgewerkt van issad/1.1 naar issad/1;  van sadcommon/1.1 naar sadcommon/1 en van brocommon/3.0 naar brocommon/3
     </wsdl:documentation>
 
     <wsdl:types>
